@@ -563,25 +563,13 @@ p {
   line-height: 1.2;
 }
 
-.picture-emoji {
+.word-card-text {
   display: inline-block;
-  filter: drop-shadow(0 5px 2px rgba(62, 53, 38, 0.12));
+  color: var(--ink);
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
   animation: pop-in 300ms ease-out both;
-}
-
-.color-swatch {
-  width: 82px;
-  height: 82px;
-  display: block;
-  border: 5px solid #fff;
-  border-radius: 50%;
-  background: var(--swatch-color);
-  box-shadow: 0 4px 0 rgba(68, 55, 39, 0.13), 0 0 0 2px rgba(67, 59, 43, 0.1);
-  animation: pop-in 300ms ease-out both;
-}
-
-.color-swatch.is-light {
-  border-color: #eee8d8;
 }
 
 .picture-caption {
@@ -702,7 +690,7 @@ p {
   font-weight: 800;
 }
 
-.result-score span:first-child {
+.result-score > span:first-child {
   font-size: 22px;
 }
 
@@ -1035,11 +1023,6 @@ p {
   .picture {
     min-height: 99px;
     font-size: 74px;
-  }
-
-  .color-swatch {
-    width: 72px;
-    height: 72px;
   }
 
   .options {

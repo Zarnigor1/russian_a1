@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Весёлая игра-квиз для изучения русских слов: смотри на картинки, выбирай ответы и собирай звёзды!"
+      content="Весёлая игра-квиз для изучения узбекского языка: читай русские слова, выбирай переводы и собирай звёзды!"
     />
     <meta name="theme-color" content="#fff7df" />
-    <title>Найди правильное слово — игра по русскому языку</title>
+    <title>Русско-узбекская игра со словами</title>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -19,15 +19,15 @@
           <span class="brand-mark" aria-hidden="true">А</span>
           <span>Играем и учимся</span>
         </a>
-        <span class="level-pill"><span aria-hidden="true">✦</span> РУССКИЙ · А1</span>
+        <span class="level-pill"><span aria-hidden="true">✦</span> РУССКИЙ → УЗБЕКСКИЙ</span>
       </header>
 
       <section id="home-screen" class="screen home-screen" aria-labelledby="page-title">
         <div class="hero">
           <div class="hero-copy">
             <p class="eyebrow"><span aria-hidden="true">🌟</span> ВЕСЁЛАЯ ИГРА СО СЛОВАМИ</p>
-            <h1 id="page-title">Найди<br />правильное слово!</h1>
-            <p class="hero-description">Смотри на картинку, выбирай слово и собирай звёзды. У тебя всё получится!</p>
+            <h1 id="page-title">Узнай<br />перевод слова!</h1>
+            <p class="hero-description">Прочитай русское слово, выбери перевод на узбекском и собирай звёзды!</p>
             <div class="hero-actions">
               <button id="start-button" class="button button-primary" type="button">
                 Начать игру <span aria-hidden="true">→</span>
@@ -60,7 +60,7 @@
           </div>
           <div id="category-list" class="category-grid" aria-label="Выбери темы для игры"></div>
           <p id="category-hint" class="category-hint" aria-live="polite">
-            Выбраны все темы. В каждом раунде — 15 новых вопросов!
+            Выбраны все темы. В раунде будет 15 вопросов.
           </p>
         </section>
 
@@ -80,14 +80,14 @@
         </div>
 
         <div class="game-heading">
-          <p class="eyebrow">СМОТРИ И ВЫБИРАЙ</p>
-          <h1 id="game-title">Что на картинке?</h1>
+          <p class="eyebrow">ПРОЧИТАЙ И ВЫБИРАЙ</p>
+          <h1 id="game-title">Как будет по-узбекски?</h1>
         </div>
 
         <div class="game-stats">
           <div class="question-stat">
             <span class="stat-icon" aria-hidden="true">🧩</span>
-            <span>Вопрос <strong id="question-number">1</strong> из <strong>15</strong></span>
+            <span>Вопрос <strong id="question-number">1</strong> из <strong id="question-total">15</strong></span>
           </div>
           <div class="score-stat">
             <span class="stat-icon" aria-hidden="true">⭐</span>
@@ -107,9 +107,9 @@
         </div>
 
         <div class="question-card" aria-live="polite">
-          <p id="question-prompt" class="question-prompt">Что это?</p>
-          <div id="picture" class="picture" role="img" aria-label="Картинка для вопроса"></div>
-          <p id="picture-caption" class="picture-caption">Выбери правильное слово</p>
+          <p id="question-prompt" class="question-prompt">Выбери перевод слова:</p>
+          <div id="picture" class="picture"></div>
+          <p id="picture-caption" class="picture-caption">Слово по-русски</p>
         </div>
 
         <div id="options" class="options" role="group" aria-label="Варианты ответа"></div>
@@ -127,7 +127,7 @@
         <div class="result-score">
           <span aria-hidden="true">⭐</span>
           <strong id="final-score">0</strong>
-          <span>из 15 правильных ответов</span>
+          <span>из <span id="final-total">15</span> вопросов</span>
         </div>
         <div class="result-actions">
           <button id="replay-button" class="button button-primary" type="button">
@@ -147,9 +147,9 @@
       <h2 id="rules-title">Как играть?</h2>
       <ol class="rules-list">
         <li><span>1</span> Выбери одну или несколько тем.</li>
-        <li><span>2</span> Посмотри на картинку и выбери слово.</li>
+        <li><span>2</span> Прочитай русское слово и выбери перевод на узбекском.</li>
         <li><span>3</span> Ошибся? Ничего страшного — попробуй ещё!</li>
-        <li><span>4</span> Ответь на 15 вопросов и узнай свой результат.</li>
+        <li><span>4</span> Ответь на вопросы и узнай свой результат.</li>
       </ol>
       <button id="got-it-button" class="button button-primary" type="button">Понятно!</button>
     </dialog>

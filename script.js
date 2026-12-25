@@ -1,104 +1,87 @@
 const categories = [
   {
-    id: "vegetables",
-    name: "Овощи",
-    icon: "🥕",
+    id: "taste",
+    name: "Вкус и еда",
+    icon: "🍋",
     tint: "#fff0d6",
     words: [
-      ["морковь", "🥕"], ["огурец", "🥒"], ["помидор", "🍅"], ["картофель", "🥔"], ["лук", "🧅"],
-      ["капуста", "🥬"], ["перец", "🫑"], ["баклажан", "🍆"], ["редис", "🌱"], ["тыква", "🎃"],
-      ["чеснок", "🧄"], ["свёкла", "🟣"], ["кукуруза", "🌽"], ["горох", "🫛"], ["салат", "🥗"],
+      ["вкусный", "mazali"],
+      ["сладкий", "shirin"],
+      ["кислый", "nordon"],
+      ["солёный", "sho‘r"],
+      ["терпкий", "taxir"],
+      ["горький", "achchiq"],
+      ["горько-кислый", "achchiq-nordon"],
+      ["пресный", "bemaza"],
+      ["нежный", "mayin"],
+      ["нежирный", "yog‘siz"],
     ],
   },
   {
-    id: "fruits",
-    name: "Фрукты",
-    icon: "🍎",
-    tint: "#ffe8e5",
+    id: "position",
+    name: "Где находится?",
+    icon: "📍",
+    tint: "#f0e9ff",
     words: [
-      ["яблоко", "🍎"], ["груша", "🍐"], ["банан", "🍌"], ["апельсин", "🍊"], ["лимон", "🍋"],
-      ["клубника", "🍓"], ["виноград", "🍇"], ["арбуз", "🍉"], ["персик", "🍑"], ["вишня", "🍒"],
-      ["ананас", "🍍"], ["слива", "🫐"], ["мандарин", "🍊"], ["киви", "🥝"], ["дыня", "🍈"],
+      ["над", "tepasida"],
+      ["под", "tagida"],
+      ["возле", "yonida"],
+      ["рядом с", "yaqinida"],
+      ["между", "orasida"],
+    ],
+  },
+  {
+    id: "outdoors",
+    name: "Школьный двор и природа",
+    icon: "🌳",
+    tint: "#e9f4ff",
+    words: [
+      ["школьный двор", "maktab hovlisi"],
+      ["небо", "osmon"],
+      ["облако", "bulut"],
+      ["ветер", "shamol"],
+      ["дерево", "daraxt"],
+      ["трава", "o‘t"],
+      ["дорожка", "yo‘lak"],
+      ["площадка", "o‘yin maydonchasi"],
+      ["снег", "qor"],
     ],
   },
   {
     id: "animals",
     name: "Животные",
-    icon: "🐻",
-    tint: "#f0e9ff",
-    words: [
-      ["кошка", "🐱"], ["собака", "🐶"], ["корова", "🐮"], ["лошадь", "🐴"], ["заяц", "🐰"],
-      ["медведь", "🐻"], ["лиса", "🦊"], ["волк", "🐺"], ["слон", "🐘"], ["жираф", "🦒"],
-      ["обезьяна", "🐵"], ["лев", "🦁"], ["свинья", "🐷"], ["овца", "🐑"], ["черепаха", "🐢"],
-    ],
-  },
-  {
-    id: "colors",
-    name: "Цвета",
-    icon: "🎨",
-    tint: "#e9f4ff",
-    words: [
-      ["красный", "#ed514e"], ["синий", "#4385e8"], ["жёлтый", "#ffcb35"], ["зелёный", "#45ad68"],
-      ["чёрный", "#34343a"], ["белый", "#ffffff"], ["фиолетовый", "#9761d5"], ["оранжевый", "#f38a32"],
-      ["коричневый", "#875437"], ["розовый", "#f08cbd"], ["серый", "#9299a5"], ["голубой", "#75c9ed"],
-      ["бирюзовый", "#36b9ac"], ["бежевый", "#d9c29b"], ["золотой", "#e7ae2f"],
-    ],
-  },
-  {
-    id: "school",
-    name: "Школьные принадлежности",
-    icon: "🎒",
-    tint: "#e6f4ff",
-    words: [
-      ["книга", "📕"], ["карандаш", "✏️"], ["ручка", "🖊️"], ["ластик", "🧽"], ["рюкзак", "🎒"],
-      ["линейка", "📏"], ["ножницы", "✂️"], ["тетрадь", "📓"], ["парта", "🪑"], ["мел", "🖍️"],
-      ["глобус", "🌐"], ["кисточка", "🖌️"], ["клей", "🧴"], ["пенал", "🖍️"], ["доска", "🟩"],
-    ],
-  },
-  {
-    id: "body",
-    name: "Части тела",
-    icon: "👀",
-    tint: "#ffeaf1",
-    words: [
-      ["голова", "🙂"], ["глаз", "👁️"], ["ухо", "👂"], ["нос", "👃"], ["рот", "👄"],
-      ["рука", "✋"], ["нога", "🦵"], ["ступня", "🦶"], ["палец", "☝️"], ["волосы", "💇"],
-      ["зуб", "🦷"], ["язык", "👅"], ["плечо", "💪"], ["колено", "🦵"], ["сердце", "❤️"],
-    ],
-  },
-  {
-    id: "clothes",
-    name: "Одежда",
-    icon: "🧢",
-    tint: "#e9f5ff",
-    words: [
-      ["футболка", "👕"], ["брюки", "👖"], ["платье", "👗"], ["юбка", "👗"], ["куртка", "🧥"],
-      ["шапка", "🧢"], ["носки", "🧦"], ["ботинки", "🥾"], ["шарф", "🧣"], ["перчатки", "🧤"],
-      ["рубашка", "👔"], ["свитер", "🧶"], ["шорты", "🩳"], ["пальто", "🧥"], ["кроссовки", "👟"],
-    ],
-  },
-  {
-    id: "food",
-    name: "Еда",
-    icon: "🍞",
+    icon: "🐾",
     tint: "#fff1dc",
     words: [
-      ["хлеб", "🍞"], ["сыр", "🧀"], ["молоко", "🥛"], ["яйцо", "🥚"], ["суп", "🍲"],
-      ["каша", "🥣"], ["торт", "🎂"], ["печенье", "🍪"], ["мороженое", "🍦"], ["пицца", "🍕"],
-      ["бутерброд", "🥪"], ["рыба", "🐟"], ["рис", "🍚"], ["сок", "🧃"], ["мёд", "🍯"],
+      ["олень", "bug‘u"],
+      ["белка", "olmaxon"],
+      ["курица", "tovuq"],
+      ["коза", "echki"],
+      ["лошадь", "ot"],
+    ],
+  },
+  {
+    id: "feelings",
+    name: "Настроение",
+    icon: "😊",
+    tint: "#ffeaf1",
+    words: [
+      ["весёлый", "xursand"],
+      ["грустный", "xafa"],
+      ["злой", "jahldor"],
+      ["усталый", "charchagan"],
     ],
   },
 ].map((category) => ({
   ...category,
-  questions: category.words.map(([word, visual]) => ({
+  questions: category.words.map(([word, translation]) => ({
     word,
-    visual,
+    translation,
     categoryId: category.id,
-    isColor: category.id === "colors",
   })),
 }));
 
-const questionCount = 15;
+const maxQuestionCount = 15;
 const selectedCategories = new Set(categories.map((category) => category.id));
 const homeScreen = document.querySelector("#home-screen");
 const gameScreen = document.querySelector("#game-screen");
@@ -109,6 +92,7 @@ const startButton = document.querySelector("#start-button");
 const allCategoriesButton = document.querySelector("#all-categories");
 const roundCategory = document.querySelector("#round-category");
 const questionNumber = document.querySelector("#question-number");
+const questionTotal = document.querySelector("#question-total");
 const scoreElement = document.querySelector("#score");
 const progressTrack = document.querySelector("#progress-track");
 const progressFill = document.querySelector("#progress-fill");
@@ -124,6 +108,12 @@ let round = [];
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
+
+function getAvailableQuestions() {
+  return categories
+    .filter((category) => selectedCategories.has(category.id))
+    .flatMap((category) => category.questions);
+}
 
 function shuffle(items) {
   const shuffled = [...items];
@@ -177,34 +167,35 @@ function updateCategorySelection() {
   allCategoriesButton.setAttribute("aria-pressed", String(allSelected));
   startButton.disabled = selectedCategories.size === 0;
   categoryHint.classList.toggle("is-warning", selectedCategories.size === 0);
+  const availableCount = getAvailableQuestions().length;
+  const roundCount = Math.min(availableCount, maxQuestionCount);
 
   if (selectedCategories.size === 0) {
     categoryHint.textContent = "Выбери хотя бы одну тему, чтобы начать.";
   } else if (allSelected) {
-    categoryHint.textContent = "Выбраны все темы. В каждом раунде — 15 новых вопросов!";
+    categoryHint.textContent = `Выбраны все темы. В раунде будет ${roundCount} вопросов.`;
   } else {
-    categoryHint.textContent = `Выбрано тем: ${selectedCategories.size}. В раунде будет 15 вопросов!`;
+    categoryHint.textContent = `Выбрано тем: ${selectedCategories.size}. В раунде будет ${roundCount} вопросов.`;
   }
 }
 
 function startRound() {
-  const availableQuestions = categories
-    .filter((category) => selectedCategories.has(category.id))
-    .flatMap((category) => category.questions);
-
-  if (availableQuestions.length < questionCount) {
-    categoryHint.textContent = "Выбери больше тем, чтобы набрать 15 вопросов.";
+  const availableQuestions = getAvailableQuestions();
+  if (availableQuestions.length === 0) {
+    categoryHint.textContent = "Выбери хотя бы одну тему, чтобы начать.";
     categoryHint.classList.add("is-warning");
     return;
   }
 
-  round = shuffle(availableQuestions).slice(0, questionCount);
+  round = shuffle(availableQuestions).slice(0, maxQuestionCount);
   currentQuestion = 0;
   score = 0;
   homeScreen.hidden = true;
   resultsScreen.hidden = true;
   gameScreen.hidden = false;
   scoreElement.textContent = "0";
+  questionTotal.textContent = String(round.length);
+  progressTrack.setAttribute("aria-valuemax", String(round.length));
   const chosenNames = categories
     .filter((category) => selectedCategories.has(category.id))
     .map((category) => category.name);
@@ -224,44 +215,34 @@ function renderQuestion() {
 
   answered = false;
   questionNumber.textContent = String(currentQuestion + 1);
-  questionPrompt.textContent = question.isColor ? "Какого это цвета?" : "Что это?";
+  questionPrompt.textContent = "Выбери перевод слова:";
   picture.replaceChildren();
-  picture.setAttribute("aria-label", question.isColor ? `Цвет: ${question.word}` : `Картинка: ${question.word}`);
-  if (question.isColor) {
-    const swatch = document.createElement("span");
-    swatch.className = "color-swatch";
-    swatch.style.setProperty("--swatch-color", question.visual);
-    if (question.visual === "#ffffff") swatch.classList.add("is-light");
-    picture.append(swatch);
-  } else {
-    const emoji = document.createElement("span");
-    emoji.className = "picture-emoji";
-    emoji.setAttribute("aria-hidden", "true");
-    emoji.textContent = question.visual;
-    picture.append(emoji);
-  }
+  const word = document.createElement("span");
+  word.className = "word-card-text";
+  word.textContent = question.word;
+  picture.append(word);
 
   feedbackElement.textContent = "";
   feedbackElement.className = "feedback";
   nextButton.hidden = true;
   progressTrack.setAttribute("aria-valuenow", String(currentQuestion));
-  progressFill.style.width = `${(currentQuestion / questionCount) * 100}%`;
+  progressFill.style.width = `${(currentQuestion / round.length) * 100}%`;
   optionsElement.replaceChildren(
     ...choices.map((choice) => {
       const button = document.createElement("button");
       button.className = "option";
       button.type = "button";
-      button.textContent = choice.word;
-      button.addEventListener("click", () => selectAnswer(button, question));
+      button.textContent = choice.translation;
+      button.addEventListener("click", () => selectAnswer(button, choice, question));
       return button;
     }),
   );
 }
 
-function selectAnswer(button, question) {
+function selectAnswer(button, choice, question) {
   if (answered) return;
 
-  if (button.textContent !== question.word) {
+  if (choice !== question) {
     button.classList.add("incorrect");
     feedbackElement.textContent = "Попробуй ещё раз!";
     feedbackElement.className = "feedback incorrect";
@@ -278,11 +259,11 @@ function selectAnswer(button, question) {
   feedbackElement.textContent = "Молодец! Правильно! 🎉";
   feedbackElement.className = "feedback correct";
   progressTrack.setAttribute("aria-valuenow", String(currentQuestion + 1));
-  progressFill.style.width = `${((currentQuestion + 1) / questionCount) * 100}%`;
+  progressFill.style.width = `${((currentQuestion + 1) / round.length) * 100}%`;
   questionCard.classList.remove("is-celebrating");
   void questionCard.offsetWidth;
   questionCard.classList.add("is-celebrating");
-  nextButton.textContent = currentQuestion === questionCount - 1 ? "Узнать результат" : "Дальше";
+  nextButton.textContent = currentQuestion === round.length - 1 ? "Узнать результат" : "Дальше";
   nextButton.hidden = false;
   nextButton.focus();
 }
@@ -291,14 +272,15 @@ function showResults() {
   gameScreen.hidden = true;
   resultsScreen.hidden = false;
   document.querySelector("#final-score").textContent = String(score);
+  document.querySelector("#final-total").textContent = String(round.length);
   document.querySelector("#result-message").textContent =
-    score === questionCount
+    score === round.length
       ? "Все ответы верные! Ты настоящий мастер слов!"
       : score >= 10
         ? "Отличная работа! Ты уже знаешь так много слов."
         : "Ты молодец! Поиграй ещё раз и выучи новые слова.";
   document.querySelector("#result-title").textContent =
-    score === questionCount ? "Идеально! Все звёзды твои!" : "Ура, ты справился!";
+    score === round.length ? "Идеально! Все звёзды твои!" : "Ура, ты справился!";
   document.querySelector("#replay-button").focus();
 }
 
@@ -317,7 +299,7 @@ allCategoriesButton.addEventListener("click", () => {
 nextButton.addEventListener("click", () => {
   if (!answered) return;
   currentQuestion += 1;
-  if (currentQuestion === questionCount) {
+  if (currentQuestion === round.length) {
     showResults();
     return;
   }
