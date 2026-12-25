@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Весёлая игра-квиз для изучения русских слов: смотри на картинки, выбирай ответы и собирай звёзды!"
+    />
+    <meta name="theme-color" content="#fff7df" />
+    <title>Найди правильное слово — игра по русскому языку</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="На главную">
+          <span class="brand-mark" aria-hidden="true">А</span>
+          <span>Играем и учимся</span>
+        </a>
+        <span class="level-pill"><span aria-hidden="true">✦</span> РУССКИЙ · А1</span>
+      </header>
+
+      <section id="home-screen" class="screen home-screen" aria-labelledby="page-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true">🌟</span> ВЕСЁЛАЯ ИГРА СО СЛОВАМИ</p>
+            <h1 id="page-title">Найди<br />правильное слово!</h1>
+            <p class="hero-description">Смотри на картинку, выбирай слово и собирай звёзды. У тебя всё получится!</p>
+            <div class="hero-actions">
+              <button id="start-button" class="button button-primary" type="button">
+                Начать игру <span aria-hidden="true">→</span>
+              </button>
+              <button id="rules-button" class="button button-quiet" type="button">
+                <span aria-hidden="true">❔</span> Правила игры
+              </button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="art-sparkle sparkle-one">✦</span>
+            <span class="art-sparkle sparkle-two">✦</span>
+            <span class="art-sun">☀️</span>
+            <span class="art-fruit">🍎</span>
+            <span class="art-pencil">✏️</span>
+            <span class="art-flower">🌼</span>
+            <span class="art-smile">😊</span>
+          </div>
+        </div>
+
+        <section class="category-picker" aria-labelledby="category-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ВЫБИРАЙ, ЧТО ПОВТОРЯТЬ</p>
+              <h2 id="category-title">Твои темы</h2>
+            </div>
+            <button id="all-categories" class="select-all" type="button" aria-pressed="true">
+              Выбрать все
+            </button>
+          </div>
+          <div id="category-list" class="category-grid" aria-label="Выбери темы для игры"></div>
+          <p id="category-hint" class="category-hint" aria-live="polite">
+            Выбраны все темы. В каждом раунде — 15 новых вопросов!
+          </p>
+        </section>
+
+        <div class="home-footer" aria-hidden="true">
+          <span>🍓 Учимся играя</span>
+          <span>🌈 У тебя получится!</span>
+          <span>🧸 Шаг за шагом</span>
+        </div>
+      </section>
+
+      <section id="game-screen" class="screen game-screen" aria-labelledby="game-title" hidden>
+        <div class="game-topline">
+          <button id="home-button" class="back-button" type="button">
+            <span aria-hidden="true">←</span> На главную
+          </button>
+          <span id="round-category" class="round-category"></span>
+        </div>
+
+        <div class="game-heading">
+          <p class="eyebrow">СМОТРИ И ВЫБИРАЙ</p>
+          <h1 id="game-title">Что на картинке?</h1>
+        </div>
+
+        <div class="game-stats">
+          <div class="question-stat">
+            <span class="stat-icon" aria-hidden="true">🧩</span>
+            <span>Вопрос <strong id="question-number">1</strong> из <strong>15</strong></span>
+          </div>
+          <div class="score-stat">
+            <span class="stat-icon" aria-hidden="true">⭐</span>
+            <span>Правильно: <strong id="score">0</strong></span>
+          </div>
+        </div>
+        <div
+          id="progress-track"
+          class="progress-track"
+          role="progressbar"
+          aria-label="Прогресс игры"
+          aria-valuemin="0"
+          aria-valuemax="15"
+          aria-valuenow="0"
+        >
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="question-card" aria-live="polite">
+          <p id="question-prompt" class="question-prompt">Что это?</p>
+          <div id="picture" class="picture" role="img" aria-label="Картинка для вопроса"></div>
+          <p id="picture-caption" class="picture-caption">Выбери правильное слово</p>
+        </div>
+
+        <div id="options" class="options" role="group" aria-label="Варианты ответа"></div>
+        <p id="feedback" class="feedback" aria-live="assertive"></p>
+        <button id="next-button" class="button button-primary next-button" type="button" hidden>
+          Дальше <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section id="results-screen" class="screen results-screen" aria-labelledby="result-title" hidden>
+        <div class="result-confetti" aria-hidden="true">🎉</div>
+        <p class="eyebrow">РАУНД ЗАВЕРШЁН</p>
+        <h1 id="result-title">Ура, ты справился!</h1>
+        <p id="result-message" class="result-message"></p>
+        <div class="result-score">
+          <span aria-hidden="true">⭐</span>
+          <strong id="final-score">0</strong>
+          <span>из 15 правильных ответов</span>
+        </div>
+        <div class="result-actions">
+          <button id="replay-button" class="button button-primary" type="button">
+            Играть ещё раз <span aria-hidden="true">↻</span>
+          </button>
+          <button id="result-home-button" class="button button-quiet" type="button">На главную</button>
+        </div>
+      </section>
+
+      <footer class="page-note">Каждое новое слово — маленькая победа! <span aria-hidden="true">🌱</span></footer>
+    </main>
+
+    <dialog id="rules-dialog" class="rules-dialog" aria-labelledby="rules-title">
+      <button id="close-rules" class="close-dialog" type="button" aria-label="Закрыть правила">×</button>
+      <span class="rules-illustration" aria-hidden="true">📖</span>
+      <p class="eyebrow">ВСЁ ПРОСТО!</p>
+      <h2 id="rules-title">Как играть?</h2>
+      <ol class="rules-list">
+        <li><span>1</span> Выбери одну или несколько тем.</li>
+        <li><span>2</span> Посмотри на картинку и выбери слово.</li>
+        <li><span>3</span> Ошибся? Ничего страшного — попробуй ещё!</li>
+        <li><span>4</span> Ответь на 15 вопросов и узнай свой результат.</li>
+      </ol>
+      <button id="got-it-button" class="button button-primary" type="button">Понятно!</button>
+    </dialog>
+  </body>
+</html>
