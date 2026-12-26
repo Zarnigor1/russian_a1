@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Весёлая игра-квиз для изучения узбекского языка: читай русские слова, выбирай переводы и собирай звёзды!"
+      content="Собирай знакомые русские слова по картинкам, слушай произношение и повторяй изученное."
     />
-    <meta name="theme-color" content="#fff7df" />
-    <title>Русско-узбекская игра со словами</title>
+    <meta name="theme-color" content="#fff8e9" />
+    <title>Вспоминаем и собираем слова</title>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
@@ -19,27 +19,28 @@
           <span class="brand-mark" aria-hidden="true">А</span>
           <span>Играем и учимся</span>
         </a>
-        <span class="level-pill"><span aria-hidden="true">✦</span> РУССКИЙ → УЗБЕКСКИЙ</span>
+        <span class="level-pill"><span aria-hidden="true">✦</span> СОБИРАЕМ СЛОВА</span>
       </header>
 
       <section id="home-screen" class="screen home-screen" aria-labelledby="page-title">
         <div class="hero">
           <div class="hero-copy">
-            <p class="eyebrow"><span aria-hidden="true">🌟</span> ВЕСЁЛАЯ ИГРА СО СЛОВАМИ</p>
-            <h1 id="page-title">Узнай<br />перевод слова!</h1>
-            <p class="hero-description">Прочитай русское слово, выбери перевод на узбекском и собирай звёзды!</p>
+            <p class="eyebrow"><span aria-hidden="true">🌟</span> ИГРАЕМ И ВСПОМИНАЕМ</p>
+            <h1 id="page-title">Вспоминаем<br />и собираем слова</h1>
+            <p class="hero-description">
+              Посмотри на картинку, послушай слово и собери его из букв!
+            </p>
             <div class="hero-actions">
               <button id="start-button" class="button button-primary" type="button">
                 Начать игру <span aria-hidden="true">→</span>
               </button>
               <button id="rules-button" class="button button-quiet" type="button">
-                <span aria-hidden="true">❔</span> Правила игры
+                <span aria-hidden="true">❔</span> Как играть?
               </button>
             </div>
           </div>
           <div class="hero-art" aria-hidden="true">
             <span class="art-sparkle sparkle-one">✦</span>
-            <span class="art-sparkle sparkle-two">✦</span>
             <span class="art-sun">☀️</span>
             <span class="art-fruit">🍎</span>
             <span class="art-pencil">✏️</span>
@@ -59,15 +60,13 @@
             </button>
           </div>
           <div id="category-list" class="category-grid" aria-label="Выбери темы для игры"></div>
-          <p id="category-hint" class="category-hint" aria-live="polite">
-            Выбраны все темы. В раунде будет 15 вопросов.
-          </p>
+          <p id="category-hint" class="category-hint" aria-live="polite"></p>
         </section>
 
         <div class="home-footer" aria-hidden="true">
-          <span>🍓 Учимся играя</span>
+          <span>🌱 Шаг за шагом</span>
           <span>🌈 У тебя получится!</span>
-          <span>🧸 Шаг за шагом</span>
+          <span>⭐ Собирай слова</span>
         </div>
       </section>
 
@@ -80,14 +79,14 @@
         </div>
 
         <div class="game-heading">
-          <p class="eyebrow">ПРОЧИТАЙ И ВЫБИРАЙ</p>
-          <h1 id="game-title">Как будет по-узбекски?</h1>
+          <p id="level-label" class="eyebrow"></p>
+          <h1 id="game-title">Собери слово!</h1>
         </div>
 
         <div class="game-stats">
           <div class="question-stat">
             <span class="stat-icon" aria-hidden="true">🧩</span>
-            <span>Вопрос <strong id="question-number">1</strong> из <strong id="question-total">15</strong></span>
+            <span>Задание <strong id="question-number">1</strong> из <strong id="question-total"></strong></span>
           </div>
           <div class="score-stat">
             <span class="stat-icon" aria-hidden="true">⭐</span>
@@ -100,34 +99,49 @@
           role="progressbar"
           aria-label="Прогресс игры"
           aria-valuemin="0"
-          aria-valuemax="15"
+          aria-valuemax="1"
           aria-valuenow="0"
         >
           <div id="progress-fill" class="progress-fill"></div>
         </div>
 
         <div class="question-card" aria-live="polite">
-          <p id="question-prompt" class="question-prompt">Выбери перевод слова:</p>
-          <div id="picture" class="picture"></div>
-          <p id="picture-caption" class="picture-caption">Слово по-русски</p>
+          <p id="question-prompt" class="question-prompt">Посмотри и послушай!</p>
+          <div id="picture" class="picture" role="img"></div>
+          <p id="word-preview" class="word-preview"></p>
         </div>
 
-        <div id="options" class="options" role="group" aria-label="Варианты ответа"></div>
-        <p id="feedback" class="feedback" aria-live="assertive"></p>
-        <button id="next-button" class="button button-primary next-button" type="button" hidden>
-          Дальше <span aria-hidden="true">→</span>
-        </button>
+        <div class="audio-row">
+          <button id="repeat-button" class="button button-quiet repeat-button" type="button">
+            <span aria-hidden="true">🔊</span> Повторить слово
+          </button>
+          <span id="audio-status" class="audio-status" aria-live="polite"></span>
+        </div>
+
+        <section id="puzzle" class="puzzle" aria-label="Собери слово" hidden>
+          <div id="letter-slots" class="letter-slots" aria-label="Место для букв"></div>
+          <div id="letter-bank" class="letter-bank" aria-label="Перемешанные буквы"></div>
+          <p id="feedback" class="feedback" aria-live="assertive"></p>
+          <div class="puzzle-actions">
+            <button id="check-button" class="button button-primary" type="button" disabled>
+              Проверить <span aria-hidden="true">✓</span>
+            </button>
+            <button id="next-button" class="button button-primary" type="button" hidden>
+              Дальше <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
       </section>
 
       <section id="results-screen" class="screen results-screen" aria-labelledby="result-title" hidden>
         <div class="result-confetti" aria-hidden="true">🎉</div>
-        <p class="eyebrow">РАУНД ЗАВЕРШЁН</p>
-        <h1 id="result-title">Ура, ты справился!</h1>
-        <p id="result-message" class="result-message"></p>
+        <p class="eyebrow">ИГРА ЗАВЕРШЕНА</p>
+        <h1 id="result-title">Молодец!</h1>
+        <p class="result-message">Молодец! Ты отлично повторил изученные слова!</p>
         <div class="result-score">
           <span aria-hidden="true">⭐</span>
           <strong id="final-score">0</strong>
-          <span>из <span id="final-total">15</span> вопросов</span>
+          <span>правильно из <span id="final-total">0</span></span>
         </div>
         <div class="result-actions">
           <button id="replay-button" class="button button-primary" type="button">
@@ -146,10 +160,10 @@
       <p class="eyebrow">ВСЁ ПРОСТО!</p>
       <h2 id="rules-title">Как играть?</h2>
       <ol class="rules-list">
-        <li><span>1</span> Выбери одну или несколько тем.</li>
-        <li><span>2</span> Прочитай русское слово и выбери перевод на узбекском.</li>
-        <li><span>3</span> Ошибся? Ничего страшного — попробуй ещё!</li>
-        <li><span>4</span> Ответь на вопросы и узнай свой результат.</li>
+        <li><span>1</span> Выбери тему или все темы.</li>
+        <li><span>2</span> Посмотри на картинку и послушай слово.</li>
+        <li><span>3</span> Собери слово из букв и нажми «Проверить».</li>
+        <li><span>4</span> Если нужно, нажми «Повторить слово».</li>
       </ol>
       <button id="got-it-button" class="button button-primary" type="button">Понятно!</button>
     </dialog>
